@@ -200,6 +200,13 @@ def main():
     if len(figs) < 4:
         warnings.append(f"Only {len(figs)} figure PNGs found in figures/ (recommend >= 4)")
 
+    # 6. Check Slide 53-54 reproducibility & bonus challenge artifacts
+    bonus_json = root / "results" / "bonus_challenge.json"
+    bonus_fig = root / "figures" / "bonus_ablation_multiseed.png"
+    dl_script = root / "src" / "download_sample_data.py"
+    req_file = root / "requirements.txt"
+    bonus_ok = bonus_json.exists() and bonus_fig.exists()
+
     base_hits = sum(1 for r in by_method["baseline"] if r["verified"] == "true")
     prop_hits = sum(1 for r in by_method["proposed"] if r["verified"] == "true")
 
@@ -207,6 +214,8 @@ def main():
     print(f"Manifest rows : {len(rows)} ({role_counts})")
     print(f"Selected rows : baseline={len(by_method['baseline'])} (hits={base_hits}/{k}), proposed={len(by_method['proposed'])} (hits={prop_hits}/{k})")
     print(f"Figures found : {len(figs)}")
+    print(f"Repro scripts : requirements.txt={req_file.exists()}, download_sample_data.py={dl_script.exists()}")
+    print(f"Bonus (+15)   : {'READY' if bonus_ok else 'MISSING'} (bonus_challenge.json={bonus_json.exists()}, bonus_ablation_multiseed.png={bonus_fig.exists()})")
     for w in warnings:
         print("WARN:", w)
     if errors:

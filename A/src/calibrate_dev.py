@@ -137,8 +137,10 @@ def main():
         if img_map[cid]["license"] in NON_ND_LICENSE_IDS:
             dev_files.append((cid, p))
 
-    base_model = YOLO(str(Path(args.model_dir) / "yolo26n.pt"))
-    teacher_model = YOLO(str(Path(args.model_dir) / "yolo26m.pt"))
+    base_w = Path(args.model_dir) / "yolo26n.pt"
+    teacher_w = Path(args.model_dir) / "yolo26m.pt"
+    base_model = YOLO(str(base_w) if base_w.exists() else "yolo26n.pt")
+    teacher_model = YOLO(str(teacher_w) if teacher_w.exists() else "yolo26m.pt")
 
     records = []
     for cid, path in dev_files:

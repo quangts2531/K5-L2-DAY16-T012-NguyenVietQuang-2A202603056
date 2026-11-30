@@ -1,0 +1,409 @@
+{
+  "note": "Post-hoc diagnostic bonus study (Slide 54). Does not alter the locked primary submission.",
+  "methods_and_ablation": {
+    "s_base_low": {
+      "hits_at_10": 5,
+      "prec_at_10": 50.0,
+      "rec_at_10": 23.81,
+      "hits_at_15": 8,
+      "prec_at_15": 53.33,
+      "rec_at_15": 38.1,
+      "hits_at_20": 10,
+      "prec_at_20": 50.0,
+      "rec_at_20": 47.62,
+      "hits_at_25": 14,
+      "prec_at_25": 56.0,
+      "rec_at_25": 66.67,
+      "ap": 0.5051,
+      "nonzero": 28
+    },
+    "s_teacher": {
+      "hits_at_10": 9,
+      "prec_at_10": 90.0,
+      "rec_at_10": 42.86,
+      "hits_at_15": 11,
+      "prec_at_15": 73.33,
+      "rec_at_15": 52.38,
+      "hits_at_20": 14,
+      "prec_at_20": 70.0,
+      "rec_at_20": 66.67,
+      "hits_at_25": 16,
+      "prec_at_25": 64.0,
+      "rec_at_25": 76.19,
+      "ap": 0.717,
+      "nonzero": 28
+    },
+    "s_proposed": {
+      "hits_at_10": 9,
+      "prec_at_10": 90.0,
+      "rec_at_10": 42.86,
+      "hits_at_15": 12,
+      "prec_at_15": 80.0,
+      "rec_at_15": 57.14,
+      "hits_at_20": 14,
+      "prec_at_20": 70.0,
+      "rec_at_20": 66.67,
+      "hits_at_25": 16,
+      "prec_at_25": 64.0,
+      "rec_at_25": 76.19,
+      "ap": 0.7166,
+      "nonzero": 35
+    },
+    "s_n1280": {
+      "hits_at_10": 10,
+      "prec_at_10": 100.0,
+      "rec_at_10": 47.62,
+      "hits_at_15": 12,
+      "prec_at_15": 80.0,
+      "rec_at_15": 57.14,
+      "hits_at_20": 14,
+      "prec_at_20": 70.0,
+      "rec_at_20": 66.67,
+      "hits_at_25": 15,
+      "prec_at_25": 60.0,
+      "rec_at_25": 71.43,
+      "ap": 0.7603,
+      "nonzero": 28
+    },
+    "s_mtile_raw": {
+      "hits_at_10": 6,
+      "prec_at_10": 60.0,
+      "rec_at_10": 28.57,
+      "hits_at_15": 10,
+      "prec_at_15": 66.67,
+      "rec_at_15": 47.62,
+      "hits_at_20": 11,
+      "prec_at_20": 55.0,
+      "rec_at_20": 52.38,
+      "hits_at_25": 14,
+      "prec_at_25": 56.0,
+      "rec_at_25": 66.67,
+      "ap": 0.5553,
+      "nonzero": 50
+    },
+    "s_mtile_clean": {
+      "hits_at_10": 9,
+      "prec_at_10": 90.0,
+      "rec_at_10": 42.86,
+      "hits_at_15": 12,
+      "prec_at_15": 80.0,
+      "rec_at_15": 57.14,
+      "hits_at_20": 14,
+      "prec_at_20": 70.0,
+      "rec_at_20": 66.67,
+      "hits_at_25": 16,
+      "prec_at_25": 64.0,
+      "rec_at_25": 76.19,
+      "ap": 0.7465,
+      "nonzero": 32
+    },
+    "s_y11s": {
+      "hits_at_10": 7,
+      "prec_at_10": 70.0,
+      "rec_at_10": 33.33,
+      "hits_at_15": 10,
+      "prec_at_15": 66.67,
+      "rec_at_15": 47.62,
+      "hits_at_20": 13,
+      "prec_at_20": 65.0,
+      "rec_at_20": 61.9,
+      "hits_at_25": 14,
+      "prec_at_25": 56.0,
+      "rec_at_25": 66.67,
+      "ap": 0.5741,
+      "nonzero": 24
+    },
+    "s_cross_gen_ens": {
+      "hits_at_10": 8,
+      "prec_at_10": 80.0,
+      "rec_at_10": 38.1,
+      "hits_at_15": 11,
+      "prec_at_15": 73.33,
+      "rec_at_15": 52.38,
+      "hits_at_20": 14,
+      "prec_at_20": 70.0,
+      "rec_at_20": 66.67,
+      "hits_at_25": 15,
+      "prec_at_25": 60.0,
+      "rec_at_25": 71.43,
+      "ap": 0.7329,
+      "nonzero": 35
+    },
+    "baseline_seed16": {
+      "hits_at_20": 1,
+      "prec_at_20": 5.0,
+      "ap": null
+    },
+    "mc_random_mean": {
+      "hits_at_20": 2.0,
+      "prec_at_20": 10.0,
+      "std_hits_30seeds": 1.17,
+      "min_hits_30seeds": 0,
+      "max_hits_30seeds": 4,
+      "ap": null
+    }
+  },
+  "size_prior_ablation": {
+    "h_32": {
+      "hits_at_10": 9,
+      "prec_at_10": 90.0,
+      "rec_at_10": 42.86,
+      "hits_at_15": 12,
+      "prec_at_15": 80.0,
+      "rec_at_15": 57.14,
+      "hits_at_20": 14,
+      "prec_at_20": 70.0,
+      "rec_at_20": 66.67,
+      "hits_at_25": 16,
+      "prec_at_25": 64.0,
+      "rec_at_25": 76.19,
+      "ap": 0.6904,
+      "nonzero": 33
+    },
+    "h_36": {
+      "hits_at_10": 9,
+      "prec_at_10": 90.0,
+      "rec_at_10": 42.86,
+      "hits_at_15": 12,
+      "prec_at_15": 80.0,
+      "rec_at_15": 57.14,
+      "hits_at_20": 14,
+      "prec_at_20": 70.0,
+      "rec_at_20": 66.67,
+      "hits_at_25": 16,
+      "prec_at_25": 64.0,
+      "rec_at_25": 76.19,
+      "ap": 0.7166,
+      "nonzero": 35
+    },
+    "h_48": {
+      "hits_at_10": 8,
+      "prec_at_10": 80.0,
+      "rec_at_10": 38.1,
+      "hits_at_15": 11,
+      "prec_at_15": 73.33,
+      "rec_at_15": 52.38,
+      "hits_at_20": 13,
+      "prec_at_20": 65.0,
+      "rec_at_20": 61.9,
+      "hits_at_25": 16,
+      "prec_at_25": 64.0,
+      "rec_at_25": 76.19,
+      "ap": 0.6737,
+      "nonzero": 47
+    },
+    "h_all": {
+      "hits_at_10": 4,
+      "prec_at_10": 40.0,
+      "rec_at_10": 19.05,
+      "hits_at_15": 6,
+      "prec_at_15": 40.0,
+      "rec_at_15": 28.57,
+      "hits_at_20": 9,
+      "prec_at_20": 45.0,
+      "rec_at_20": 42.86,
+      "hits_at_25": 11,
+      "prec_at_25": 44.0,
+      "rec_at_25": 52.38,
+      "ap": 0.4034,
+      "nonzero": 77
+    }
+  },
+  "multiseed_30_baseline": [
+    {
+      "seed": 1,
+      "hits": 2,
+      "rate_pct": 10.0
+    },
+    {
+      "seed": 2,
+      "hits": 3,
+      "rate_pct": 15.0
+    },
+    {
+      "seed": 3,
+      "hits": 1,
+      "rate_pct": 5.0
+    },
+    {
+      "seed": 4,
+      "hits": 0,
+      "rate_pct": 0.0
+    },
+    {
+      "seed": 5,
+      "hits": 3,
+      "rate_pct": 15.0
+    },
+    {
+      "seed": 6,
+      "hits": 2,
+      "rate_pct": 10.0
+    },
+    {
+      "seed": 7,
+      "hits": 0,
+      "rate_pct": 0.0
+    },
+    {
+      "seed": 8,
+      "hits": 2,
+      "rate_pct": 10.0
+    },
+    {
+      "seed": 9,
+      "hits": 3,
+      "rate_pct": 15.0
+    },
+    {
+      "seed": 10,
+      "hits": 1,
+      "rate_pct": 5.0
+    },
+    {
+      "seed": 11,
+      "hits": 3,
+      "rate_pct": 15.0
+    },
+    {
+      "seed": 12,
+      "hits": 4,
+      "rate_pct": 20.0
+    },
+    {
+      "seed": 13,
+      "hits": 4,
+      "rate_pct": 20.0
+    },
+    {
+      "seed": 14,
+      "hits": 0,
+      "rate_pct": 0.0
+    },
+    {
+      "seed": 15,
+      "hits": 3,
+      "rate_pct": 15.0
+    },
+    {
+      "seed": 16,
+      "hits": 1,
+      "rate_pct": 5.0
+    },
+    {
+      "seed": 17,
+      "hits": 1,
+      "rate_pct": 5.0
+    },
+    {
+      "seed": 18,
+      "hits": 2,
+      "rate_pct": 10.0
+    },
+    {
+      "seed": 19,
+      "hits": 3,
+      "rate_pct": 15.0
+    },
+    {
+      "seed": 20,
+      "hits": 2,
+      "rate_pct": 10.0
+    },
+    {
+      "seed": 21,
+      "hits": 1,
+      "rate_pct": 5.0
+    },
+    {
+      "seed": 22,
+      "hits": 4,
+      "rate_pct": 20.0
+    },
+    {
+      "seed": 23,
+      "hits": 2,
+      "rate_pct": 10.0
+    },
+    {
+      "seed": 24,
+      "hits": 1,
+      "rate_pct": 5.0
+    },
+    {
+      "seed": 25,
+      "hits": 1,
+      "rate_pct": 5.0
+    },
+    {
+      "seed": 26,
+      "hits": 2,
+      "rate_pct": 10.0
+    },
+    {
+      "seed": 27,
+      "hits": 2,
+      "rate_pct": 10.0
+    },
+    {
+      "seed": 28,
+      "hits": 3,
+      "rate_pct": 15.0
+    },
+    {
+      "seed": 29,
+      "hits": 1,
+      "rate_pct": 5.0
+    },
+    {
+      "seed": 30,
+      "hits": 3,
+      "rate_pct": 15.0
+    }
+  ],
+  "monte_carlo_by_k": {
+    "10": {
+      "mean_hits": 1.234,
+      "std_hits": 1.009,
+      "mean_pct": 12.34,
+      "std_pct": 10.09,
+      "p95_pct": 30.0
+    },
+    "15": {
+      "mean_hits": 1.865,
+      "std_hits": 1.239,
+      "mean_pct": 12.43,
+      "std_pct": 8.26,
+      "p95_pct": 26.67
+    },
+    "20": {
+      "mean_hits": 2.517,
+      "std_hits": 1.393,
+      "mean_pct": 12.58,
+      "std_pct": 6.96,
+      "p95_pct": 25.0
+    },
+    "25": {
+      "mean_hits": 3.089,
+      "std_hits": 1.504,
+      "mean_pct": 12.35,
+      "std_pct": 6.02,
+      "p95_pct": 24.0
+    }
+  },
+  "bootstrap_ci": {
+    "n_resamples": 2000,
+    "proposed_p20_ci95": [
+      45.0,
+      90.0
+    ],
+    "lift_over_prev_pp_ci95": [
+      37.9,
+      76.98
+    ],
+    "ap_ci95": [
+      0.5026,
+      0.906
+    ]
+  }
+}

@@ -246,8 +246,10 @@ def main():
     baseline_selected_sids = rng.sample(pool_sids, BUDGET_K)
 
     # 1B. Proposed: Teacher-Student + Base Near-Threshold Small-Person Disagreement (BLIND)
-    base_model = YOLO(str(Path(args.model_dir) / "yolo26n.pt"))
-    teacher_model = YOLO(str(Path(args.model_dir) / "yolo26m.pt"))
+    base_weights = Path(args.model_dir) / "yolo26n.pt"
+    teacher_weights = Path(args.model_dir) / "yolo26m.pt"
+    base_model = YOLO(str(base_weights) if base_weights.exists() else "yolo26n.pt")
+    teacher_model = YOLO(str(teacher_weights) if teacher_weights.exists() else "yolo26m.pt")
 
     pool_blind_scores = {}
     for cid, sid, path in active_pool:
