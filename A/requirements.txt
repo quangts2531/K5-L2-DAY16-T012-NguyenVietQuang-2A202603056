@@ -1,0 +1,9 @@
+# Exact versions verified in lab environment (Python 3.10.11, Windows, CUDA 12.8 / CPU compatible)
+torch>=2.1.0
+torchvision>=0.16.0
+ultralytics>=8.3.0
+pillow>=10.0.0
+numpy>=1.26.0
+matplotlib>=3.8.0
+ImageHash>=4.3.1
+scipy>=1.11.0
