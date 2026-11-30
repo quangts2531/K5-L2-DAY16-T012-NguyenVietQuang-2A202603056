@@ -258,10 +258,13 @@ Kiểm chứng tái lập khớp tuyệt đối: `lock_sha256 = c3d59abbb26e0c8f
 
 #### 1. Đóng góp thành viên (Mã nhóm `2A202603056` / `T012` — nhánh `2A202603073`)
 
-| Thành viên | MSHV / GitHub | Phụ trách chính |
+| Thành viên | MSHV / GitHub | Khối lượng và phụ trách chính |
 | --- | --- | --- |
-| Nguyễn Việt Quang *(Trưởng nhóm)* | `2A202603056` / `quangts2531` | Điều phối nhóm `T012`, quản lý kho GitHub `K5-L2-DAY16-T012-NguyenVietQuang-2A202603056`, phân nhánh và tổng hợp bài nộp. |
-| Nguyễn Trường Giang | `2A202603073` / `GlennQuagmiree` | Thiết kế giao thức chống rò rỉ cho Đề A, kiểm kê bản quyền & pHash 300 ảnh, lập trình toàn bộ pipeline (`download_sample_data.py`, `calibrate_dev.py`, `run_experiment.py`, `generate_visuals.py`, `run_bonus_challenge.py`, `validate_submission.py`), phân tích 6 ca FP & 7 ca FN, thực hiện Thử thách bổ sung (+15đ) và viết báo cáo. |
+| Nguyễn Việt Quang *(Trưởng nhóm)* | `2A202603056` / `quangts2531` | **1/3 (≈33,3%)** — Xác định lỗi mục tiêu và tiêu chí đánh giá; xây dựng giao thức so sánh, quy tắc chia `dev`/`pool` và rà soát nguy cơ rò rỉ; quản lý repo, tích hợp bài nộp và rà soát báo cáo. |
+| Nguyễn Trường Giang | `2A202603073` / `truonggiangbg00-ctrl` | **1/3 (≈33,3%)** — Kiểm kê quyền sử dụng và pHash cho 300 ảnh; chuẩn bị dữ liệu; triển khai hiệu chỉnh trên `dev` và pipeline thực nghiệm chính (`download_sample_data.py`, `calibrate_dev.py`, `run_experiment.py`), khóa danh sách mẫu và tổng hợp kết quả chính. |
+| Lê Tuấn Khôi | `2A202603024` / `rifujin123` | **1/3 (≈33,3%)** — Thực hiện Thử thách bổ sung (+15đ), ablation và kiểm chứng đa seed/Monte Carlo/bootstrap; tạo biểu đồ, phân tích các ca FP/FN, hoàn thiện minh chứng và nội dung demo. |
+
+**Phân bổ:** ba khối công việc được chia tương đương, khoảng một phần ba tổng khối lượng cho mỗi thành viên.
 
 #### 2. Kịch bản demo nhanh (3 phút) và dẫn chiếu Thử thách bổ sung
 1. **Chứng minh quản trị & không rò rỉ (45 giây):** Mở [`data_manifest.csv`](data_manifest.csv) (chỉ ra 100 ảnh NoDerivs đưa vào `excluded`, 0 cặp pHash $\le 12$) và [`results/pool_rankings_locked.json`](results/pool_rankings_locked.json) (SHA-256 khóa danh sách trước khi mở nhãn).
@@ -277,5 +280,12 @@ Kiểm chứng tái lập khớp tuyệt đối: `lock_sha256 = c3d59abbb26e0c8f
   **Đáp:** Theo quy tắc chống rò rỉ (Slide 51 & 54), mọi lựa chọn phương pháp chỉ được phép thực hiện trên tập `dev` (`n = 31`, nơi `s_fusion_m640_low` đạt `AP = 1,0000` > `0,9667` của `s_n1280`). Đổi phương pháp sau khi đã mở nhãn `pool` là rò rỉ dữ liệu kiểm tra. Chúng tôi giữ nguyên bài khóa ban đầu và ghi nhận `s_n1280` như phát hiện giá trị trong mục Thử thách bổ sung.
 - **Hỏi:** *Vì sao `coco-000000006723` có người đi bộ thật mà vẫn ghi `verified = false`?*
   **Đáp:** Quy tắc xác minh đã khóa trước khi chạy là đối chiếu tự động với `instances_val2017.json`. Sửa tay nhãn đơn lẻ sau khi thấy kết quả sẽ tạo thiên lệch ưu ái cho phương pháp đề xuất; ghi giữ `false` và phân tích rõ trong mục Lỗi giúp bài đánh giá trung thực và có giá trị thực tiễn cao hơn.
-- **Hỏi:** *Có kết luận được rằng huấn luyện lại mô hình với 20 ảnh này sẽ tăng recall người nhỏ không?*
+- **Hỏi:** *Có kết luận được rằng huấn luyện lại mô hình
+@rifujin123
+KhoiLe
+rifujin123 • Collaborator
+
+@truonggiangbg00-ctrl
+Derr
+truonggiangbg00-ctrl • Collaborator với 20 ảnh này sẽ tăng recall người nhỏ không?*
   **Đáp:** Chưa. PoC mới chứng minh phương pháp chọn ra nhiều ảnh chứa lỗi mục tiêu hơn gấp nhiều lần so với chọn ngẫu nhiên trong cùng ngân sách `K = 20`. Tác động lên recall sau huấn luyện cần kiểm chứng bằng vòng gán nhãn + fine-tune và đánh giá trên tập `test` độc lập.
